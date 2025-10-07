@@ -1,7 +1,6 @@
 import allure
 from selenium.webdriver import Keys
 
-from data.common import URLS
 from locators.home_page import HomePageLocators
 from locators.order_page import OrderPageLocators
 from pages.base_page import BasePage
@@ -18,7 +17,7 @@ class OrderPage(BasePage):
 
     @allure.step("Определяем наличие формы")
     def check_form_exits(self):
-        self.find_element(OrderPageLocators.FORM)
+        return self.find_element(OrderPageLocators.FORM)
 
     @allure.step('Заполняем "Имя"')
     def set_name(self, name):
@@ -79,22 +78,6 @@ class OrderPage(BasePage):
     def click_confirm_order(self):
         self.click_to_element(OrderPageLocators.CONFIRM_ORDER_BUTTON)
 
-    @allure.step('Проверяем наличие надписи "Заказ оформлен"')
-    def get_phrase_order_done(self):
-        return self.get_text(OrderPageLocators.ORDER_DONE_PHRASE)
-
-    @allure.step("Нажимаем по логотипу Самоката")
-    def click_scooter_logo(self):
-        self.click_to_element(OrderPageLocators.LOGO_SCOOTER)
-
-    @allure.step("Нажимаем по логотипу Яндекса")
-    def click_yandex_logo(self):
-        self.click_to_element(OrderPageLocators.LOGO_YANDEX)
-
-    @allure.step("Проверяем, что пользователь на главной странице Самоката")
-    def check_redirect_scooter_main_page(self):
-        self.check_url(URLS.HOME_PAGE)
-
-    @allure.step("Проверяем, что пользователь на главной странице Яндекс Дзен")
-    def check_redirect_yandex_main_page(self):
-        self.check_url(URLS.ZEN_HOME_PAGE)
+    @allure.step('Проверяем наличие элемента "Заказ оформлен"')
+    def get_element_order_done(self):
+        return self.find_element(OrderPageLocators.ORDER_DONE_ELEMENT)

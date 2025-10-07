@@ -14,3 +14,5 @@ class HomePageLocators:
         By.XPATH,
         "//div[contains(@class, 'Home_FinishButton')]/button[text()='Заказать']",
     )
+    LOGO_SCOOTER = (By.XPATH, "//a[contains(@class,'Header_LogoScooter')]")
+    LOGO_YANDEX = (By.XPATH, "//a[contains(@class,'Header_LogoYandex')]")

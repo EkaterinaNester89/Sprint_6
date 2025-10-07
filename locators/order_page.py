@@ -49,9 +49,7 @@ class OrderPageLocators:
         By.XPATH,
         "//div[text()='Хотите оформить заказ?']/parent::div[contains(@class, 'Order_Modal')]//button[text()='Да']",
     )
-    ORDER_DONE_PHRASE = (
+    ORDER_DONE_ELEMENT = (
         By.XPATH,
         "//div[contains(@class, 'Order_ModalHeader') and contains(text(), 'Заказ оформлен')]",
     )
-    LOGO_SCOOTER = (By.XPATH, "//a[contains(@class,'Header_LogoScooter')]")
-    LOGO_YANDEX = (By.XPATH, "//a[contains(@class,'Header_LogoYandex')]")
